@@ -1,0 +1,164 @@
+{
+  "f827b946-6e14-4530-91e5-ba309b60dc7d": [
+    {
+      "role": "user",
+      "content": "How do I reset my password?",
+      "timestamp": "2026-12-28T19:29:16.265Z"
+    },
+    {
+      "role": "assistant",
+      "content": "Open the sign-in page, choose Forgot Password, enter your email, and follow the reset link sent to you.",
+      "timestamp": "2026-12-28T19:29:16.265Z"
+    }
+  ],
+  "cfe74731-618b-4068-adba-26403a84ae5f": [
+    {
+      "role": "user",
+      "content": "I want to speak to a human",
+      "timestamp": "2026-12-28T19:29:32.679Z"
+    },
+    {
+      "role": "assistant",
+      "content": "I could not answer that confidently. I have created a support ticket for a human agent.",
+      "timestamp": "2026-12-28T19:29:32.679Z"
+    }
+  ],
+  "eef522d9-a19e-4592-99ac-dae4524d9609": [
+    {
+      "role": "user",
+      "content": "hi",
+      "timestamp": "2026-12-28T19:30:00.549Z"
+    },
+    {
+      "role": "assistant",
+      "content": "Standard delivery usually takes 3-5 business days. Express delivery usually takes 1-2 business days.",
+      "timestamp": "2026-12-28T19:30:00.549Z"
+    },
+    {
+      "role": "user",
+      "content": "1",
+      "timestamp": "2026-12-28T19:31:21.439Z"
+    },
+    {
+      "role": "assistant",
+      "content": "Standard delivery usually takes 3-5 business days. Express delivery usually takes 1-2 business days.",
+      "timestamp": "2026-12-28T19:31:21.439Z"
+    }
+  ],
+  "5d373028-c751-4145-b458-4b49ab1afc73": [
+    {
+      "role": "user",
+      "content": "hi",
+      "timestamp": "2026-12-28T19:33:37.704Z"
+    },
+    {
+      "role": "assistant",
+      "content": "I could not answer that confidently. I have created a support ticket for a human agent.",
+      "timestamp": "2026-12-28T19:33:37.704Z"
+    }
+  ],
+  "a6e4fc40-4bc8-48b5-9f2c-c0b9779fbb19": [
+    {
+      "role": "user",
+      "content": "How long does delivery take?",
+      "timestamp": "2026-12-28T19:33:43.948Z"
+    },
+    {
+      "role": "assistant",
+      "content": "Standard delivery usually takes 3-5 business days. Express delivery usually takes 1-2 business days.",
+      "timestamp": "2026-12-28T19:33:43.948Z"
+    }
+  ],
+  "afbc0ffb-8729-45e3-b3c9-f61a0b917d72": [
+    {
+      "role": "user",
+      "content": "What is your refund policy?",
+      "timestamp": "2026-12-28T19:37:38.157Z"
+    },
+    {
+      "role": "assistant",
+      "content": "You can request a return within 30 days of delivery. The item should be unused and in its original packaging.",
+      "timestamp": "2026-12-28T19:37:38.157Z"
+    },
+    {
+      "role": "user",
+      "content": "I want to speak to a human",
+      "timestamp": "2026-12-28T19:37:40.619Z"
+    },
+    {
+      "role": "assistant",
+      "content": "I could not answer that confidently. I have created a support ticket for a human agent.",
+      "timestamp": "2026-12-28T19:37:40.619Z"
+    }
+  ],
+  "faf2e239-6245-4340-9817-fc42b9ec258a": [
+    {
+      "role": "user",
+      "content": "hi",
+      "timestamp": "2026-12-28T19:42:52.767Z"
+    },
+    {
+      "role": "assistant",
+      "content": "I could not answer that confidently. I have created a support ticket for a human agent.",
+      "timestamp": "2026-12-28T19:42:52.767Z"
+    }
+  ],
+  "a14c1101-f92b-4c09-ba4b-d360f466a676": [
+    {
+      "role": "user",
+      "content": "What is your refund policy?",
+      "timestamp": "2026-12-28T19:43:01.799Z"
+    },
+    {
+      "role": "assistant",
+      "content": "You can request a return within 30 days of delivery. The item should be unused and in its original packaging.",
+      "timestamp": "2026-12-28T19:43:01.799Z"
+    }
+  ],
+  "4ad904f8-c3f2-465a-872b-38aa1a886446": [
+    {
+      "role": "user",
+      "content": "can help my ip error shiws in my booking flow",
+      "timestamp": "2026-12-28T19:44:34.099Z"
+    },
+    {
+      "role": "assistant",
+      "content": "Open the sign-in page, choose Forgot Password, enter your email, and follow the reset link sent to you.",
+      "timestamp": "2026-12-28T19:44:34.099Z"
+    },
+    {
+      "role": "user",
+      "content": "i am already use this method but didnt solve issues",
+      "timestamp": "2026-12-28T19:45:49.395Z"
+    },
+    {
+      "role": "assistant",
+      "content": "Open the sign-in page, choose Forgot Password, enter your email, and follow the reset link sent to you.",
+      "timestamp": "2026-12-28T19:45:49.395Z"
+    }
+  ],
+  "1ed74de6-94b8-465e-aa5d-dfc75a008855": [
+    {
+      "role": "user",
+      "content": "show my details",
+      "timestamp": "2026-12-28T19:52:05.338Z"
+    },
+    {
+      "role": "assistant",
+      "content": "Open the sign-in page, choose Forgot Password, enter your email, and follow the reset link sent to you.",
+      "timestamp": "2026-12-28T19:52:05.338Z"
+    }
+  ],
+  "613e4968-b0a3-42e0-bd19-9558e69c27b7": [
+    {
+      "role": "user",
+      "content": "Hello",
+      "timestamp": "2026-12-28T20:11:46.516Z"
+    },
+    {
+      "role": "assistant",
+      "content": "Hello! I can help with shipping, returns, payments, or account password questions.",
+      "timestamp": "2026-12-28T20:11:46.516Z"
+    }
+  ]
+}

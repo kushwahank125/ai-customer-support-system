@@ -1,0 +1,33 @@
+[
+  {
+    "id": "TK-395448",
+    "sessionId": "cfe74731-618b-4068-adba-26403a84ae5f",
+    "message": "I want to speak to a human",
+    "status": "resolved",
+    "createdAt": "2026-12-28T19:29:32.678Z",
+    "updatedAt": "2026-12-28T19:39:27.692Z"
+  },
+  {
+    "id": "TK-1F1D37",
+    "sessionId": "5d373028-c751-4145-b458-4b49ab1afc73",
+    "message": "hi",
+    "status": "resolved",
+    "createdAt": "2026-12-28T19:33:37.701Z",
+    "updatedAt": "2026-12-28T19:39:30.215Z"
+  },
+  {
+    "id": "TK-810AF3",
+    "sessionId": "afbc0ffb-8729-45e3-b3c9-f61a0b917d72",
+    "message": "I want to speak to a human",
+    "status": "resolved",
+    "createdAt": "2026-12-28T19:37:40.617Z",
+    "updatedAt": "2026-12-28T19:37:51.362Z"
+  },
+  {
+    "id": "TK-B07795",
+    "sessionId": "faf2e239-6245-4340-9817-fc42b9ec258a",
+    "message": "hi",
+    "status": "pending",
+    "createdAt": "2026-12-28T19:42:52.764Z"
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "shipping",
+    "question": "How long does shipping take?",
+    "answer": "Standard delivery usually takes 3-5 business days. Express delivery usually takes 1-2 business days.",
+    "keywords": ["shipping", "delivery", "tracking", "order", "arrive"]
+  },
+  {
+    "id": "returns",
+    "question": "What is your return policy?",
+    "answer": "You can request a return within 30 days of delivery. The item should be unused and in its original packaging.",
+    "keywords": ["return", "refund", "exchange", "money", "unused"]
+  },
+  {
+    "id": "payment",
+    "question": "What payment methods do you accept?",
+    "answer": "We accept major credit cards, debit cards, UPI, and approved digital wallets.",
+    "keywords": ["payment", "card", "credit", "debit", "upi", "wallet"]
+  },
+  {
+    "id": "account",
+    "question": "How do I reset my password?",
+    "answer": "Open the sign-in page, choose Forgot Password, enter your email, and follow the reset link sent to you.",
+    "keywords": ["password", "login", "account", "sign in", "reset"]
+  }
+]
