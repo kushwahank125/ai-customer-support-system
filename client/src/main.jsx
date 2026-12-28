@@ -11,6 +11,9 @@ function App() {
   const [sessionId, setSessionId] = useState("");
   const [loading, setLoading] = useState(false);
   const [tickets, setTickets] = useState([]);
+  const [token, setToken] = useState("");
+  const [login, setLogin] = useState({ email: "", password: "" });
+  const [authError, setAuthError] = useState("");
   const bottomRef = useRef(null);
 
   useEffect(() => {
@@ -19,12 +22,29 @@ function App() {
 
   useEffect(() => {
     if (view === "admin") {
-      fetch("/api/tickets")
+      if (!token) return;
+      fetch("/api/tickets", { headers: { Authorization: `Bearer ${token}` } })
         .then((response) => response.json())
         .then(setTickets)
         .catch(() => setTickets([]));
     }
-  }, [view]);
+  }, [view, token]);
+
+  async function adminLogin(event) {
+    event.preventDefault();
+    setAuthError("");
+    const response = await fetch("/api/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(login)
+    });
+    const data = await response.json();
+    if (!response.ok) {
+      setAuthError(data.error || "Login failed.");
+      return;
+    }
+    setToken(data.token);
+  }
 
   async function sendMessage(event) {
     event.preventDefault();
@@ -65,7 +85,7 @@ function App() {
   async function updateTicket(ticketId, status) {
     const response = await fetch(`/api/tickets/${ticketId}`, {
       method: "PATCH",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
       body: JSON.stringify({ status })
     });
     if (response.ok) {
@@ -129,12 +149,35 @@ function App() {
         </section>
       ) : (
         <section className="admin-card">
+          {!token ? (
+            <form className="login-card" onSubmit={adminLogin}>
+              <p className="eyebrow">Restricted area</p>
+              <h1>Support login</h1>
+              {authError && <p className="login-error">{authError}</p>}
+              <input
+                type="email"
+                value={login.email}
+                onChange={(event) => setLogin((current) => ({ ...current, email: event.target.value }))}
+                placeholder="Admin email"
+                required
+              />
+              <input
+                type="password"
+                value={login.password}
+                onChange={(event) => setLogin((current) => ({ ...current, password: event.target.value }))}
+                placeholder="Password"
+                required
+              />
+              <button type="submit">Sign in</button>
+            </form>
+          ) : (
+          <>
           <div className="admin-heading">
             <div>
               <p className="eyebrow">Support operations</p>
               <h1>Escalation tickets</h1>
             </div>
-            <button onClick={() => fetch("/api/tickets").then((r) => r.json()).then(setTickets)}>Refresh</button>
+            <button onClick={() => fetch("/api/tickets", { headers: { Authorization: `Bearer ${token}` } }).then((r) => r.json()).then(setTickets)}>Refresh</button>
           </div>
           {tickets.length === 0 ? (
             <div className="empty-state">No escalation tickets yet.</div>
@@ -159,6 +202,8 @@ function App() {
                 </article>
               ))}
             </div>
+          )}
+          </>
           )}
         </section>
       )}

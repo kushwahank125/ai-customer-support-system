@@ -2,3 +2,6 @@ node_modules/
 client/dist/
 .env
 *.log
+data/support.db
+data/support.db-shm
+data/support.db-wal

@@ -19,6 +19,22 @@ test("common greetings receive a direct support response", () => {
   assert.equal(findSmallTalkResponse("What is shipping"), null);
 });
 
+test("admin login rejects invalid credentials", async () => {
+  const server = app.listen(0);
+  await new Promise((resolve) => server.once("listening", resolve));
+  try {
+    const address = server.address();
+    const response = await fetch(`http://127.0.0.1:${address.port}/api/auth/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: "admin@example.com", password: "incorrect" })
+    });
+    assert.equal(response.status, 401);
+  } finally {
+    await new Promise((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
+  }
+});
+
 test("health endpoint returns a successful response", async () => {
   const server = app.listen(0);
   await new Promise((resolve) => server.once("listening", resolve));

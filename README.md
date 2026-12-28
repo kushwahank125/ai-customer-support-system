@@ -46,3 +46,15 @@ curl http://localhost:5000/api/tickets
 
 - [Requirements specification](./REQUIREMENTS.md)
 - [Production implementation roadmap](./IMPLEMENTATION_ROADMAP.md)
+
+## Production setup
+
+Set these environment variables before deployment:
+
+- `JWT_SECRET`: a long random secret
+- `ADMIN_EMAIL`: support administrator email
+- `ADMIN_PASSWORD`: strong initial administrator password
+- `DATABASE_PATH`: private persistent database path
+- `OPENAI_API_KEY` or `GEMINI_API_KEY`: optional LLM provider
+
+The application uses SQLite for local and single-instance deployments. A multi-instance public deployment should replace SQLite with PostgreSQL and configure a persistent database service.

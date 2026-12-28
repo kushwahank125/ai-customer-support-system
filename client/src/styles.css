@@ -184,6 +184,34 @@ button { cursor: pointer; }
 .composer button:disabled { cursor: not-allowed; opacity: .45; }
 
 .admin-card { padding: 28px; }
+.login-card {
+  max-width: 420px;
+  margin: 50px auto;
+  display: grid;
+  gap: 12px;
+}
+.login-card h1 { margin: 0 0 8px; }
+.login-card input {
+  height: 44px;
+  border: 1px solid #dfe4ec;
+  border-radius: 10px;
+  padding: 0 14px;
+}
+.login-card button {
+  height: 44px;
+  border: 0;
+  border-radius: 10px;
+  color: white;
+  background: #2f7aff;
+  font-weight: 700;
+}
+.login-error {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: #a12b2b;
+  background: #fff0f0;
+}
 .admin-heading {
   display: flex;
   align-items: center;
