@@ -6,6 +6,7 @@ import jwt from "jsonwebtoken";
 import bcrypt from "bcryptjs";
 import crypto from "node:crypto";
 import path from "node:path";
+import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import db from "./db.js";
 
@@ -184,6 +185,15 @@ app.put("/api/faqs/:id", authRequired, (req, res) => {
     .run(req.body.question || faq.question, req.body.answer || faq.answer, req.body.keywords || faq.keywords, req.body.active ?? faq.active, req.params.id);
   res.json(db.prepare("SELECT * FROM faqs WHERE id = ?").get(req.params.id));
 });
+
+const clientDist = path.resolve("client/dist");
+if (fs.existsSync(clientDist)) {
+  app.use(express.static(clientDist));
+  app.get("/{*splat}", (_req, res, next) => {
+    if (_req.path.startsWith("/api/")) return next();
+    res.sendFile(path.join(clientDist, "index.html"));
+  });
+}
 
 app.use((error, _req, res, _next) => {
   console.error(error);

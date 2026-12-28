@@ -14,3 +14,9 @@ services:
         generateValue: true
       - key: ADMIN_EMAIL
         value: admin@example.com
+      - key: DATABASE_PATH
+        value: /var/data/support.db
+    disk:
+      name: support-data
+      mountPath: /var/data
+      sizeGB: 1
