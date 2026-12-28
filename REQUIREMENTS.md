@@ -4,7 +4,7 @@
 
 The system is an AI-assisted customer-support application for handling common customer queries, preserving chat history, and escalating unresolved requests to human agents.
 
-The current repository is a functional prototype. A production deployment requires persistent database storage, authentication, secure API configuration, operational monitoring, and privacy controls.
+The repository includes both a local Express prototype and a public Cloudflare Workers + D1 deployment. The hosted demo has persistent D1 storage, admin authentication, API input limits, and per-IP chat limits. A full commercial service still requires operational monitoring, privacy controls, and a human-agent workflow.
 
 ## 2. Functional Requirements
 
@@ -58,13 +58,13 @@ The current repository is a functional prototype. A production deployment requir
 | Area | Current implementation | Required production change |
 |---|---|---|
 | Frontend | React and Vite chat/admin interface | Authentication, loading states, accessibility |
-| API | Express REST endpoints | Role authorization and rate limiting |
+| API | Express for local use; Worker REST endpoints when deployed | Full agent role management and additional abuse monitoring |
 | FAQ matching | Whole-word keyword score | Ranked search or vector search |
 | AI | Optional Gemini/OpenAI integration | Prompt controls, provider fallback, usage limits |
 | Conversations | Local JSON files | PostgreSQL or MongoDB |
 | Tickets | Local JSON files | PostgreSQL or MongoDB |
-| Hosting | Local development | Render, Railway, or equivalent public deployment |
-| Data protection | Basic input and file handling | Authentication, encryption, consent, retention |
+| Hosting | Public Cloudflare Workers deployment | Production support processes, monitoring, privacy policy |
+| Data protection | Secret-stored admin credentials, HTTPS, request limits | Consent, data retention and deletion process, monitoring |
 
 ## 5. Data Model
 

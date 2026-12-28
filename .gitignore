@@ -1,6 +1,7 @@
 node_modules/
 client/dist/
 .env
+.dev.vars
 *.log
 data/support.db
 data/support.db-shm

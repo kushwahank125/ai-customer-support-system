@@ -2,6 +2,14 @@
 
 A full-stack React and Express customer-support demo with FAQ matching, optional LLM-generated answers, conversation history, and human-agent ticket escalation.
 
+## Live demo
+
+The free Cloudflare Workers deployment is available at:
+
+https://ai-customer-support-system.kushwahank125-3bb.workers.dev
+
+The deployed Worker serves the React application and API and stores messages and tickets in Cloudflare D1. AI-provider calls require a separately configured provider key and may incur provider charges.
+
 ## Features
 
 - React chat interface
@@ -58,3 +66,17 @@ Set these environment variables before deployment:
 - `OPENAI_API_KEY` or `GEMINI_API_KEY`: optional LLM provider
 
 The application uses SQLite for local and single-instance deployments. A multi-instance public deployment should replace SQLite with PostgreSQL and configure a persistent database service.
+
+## Free Cloudflare deployment
+
+The Cloudflare Worker uses D1 for persistent conversation and ticket data and serves the built React app from the same HTTPS origin.
+
+1. Install dependencies with `npm install`.
+2. Authenticate with `npx wrangler login`.
+3. Create a D1 database using `npm run cf:db:create`, then copy its ID into `wrangler.toml`.
+4. Apply the database schema using `npm run cf:db:migrate`.
+5. Set `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and `JWT_SECRET` as Worker secrets with `npx wrangler secret put NAME`.
+6. Optionally set `OPENAI_API_KEY` or `GEMINI_API_KEY` as a Worker secret. Provider usage can incur separate charges.
+7. Deploy using `npm run cf:deploy`.
+
+Cloudflare's free plan has daily request and database read/write limits. This is appropriate for a small demo, not a guaranteed always-on production service.

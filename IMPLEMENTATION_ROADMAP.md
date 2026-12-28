@@ -1,5 +1,16 @@
 # Production Implementation Roadmap
 
+## Completed for the free hosted demo
+
+- Deployed the React application and Worker API on Cloudflare Workers.
+- Added Cloudflare D1 for persistent FAQ, conversation, message, and ticket data.
+- Added admin login using Worker secrets and signed expiring tokens.
+- Added a per-IP chat request limit.
+- Removed demo conversation and ticket history from the public repository.
+- Added API and Worker tests.
+
+Remaining roadmap items below are needed before treating the demo as a commercial support service.
+
 ## Phase 1 - Repository Cleanup
 
 - Remove sample conversations and tickets from public source control.
