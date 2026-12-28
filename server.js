@@ -166,7 +166,17 @@ app.get("/api/conversations/:sessionId", (req, res) => {
 
 app.get("/api/tickets", authRequired, (_req, res) => {
   const tickets = db.prepare("SELECT * FROM tickets ORDER BY created_at DESC").all();
-  res.json(tickets);
+  res.json(tickets.map((ticket) => ({
+    id: ticket.id,
+    sessionId: ticket.conversation_id,
+    message: ticket.message,
+    status: ticket.status,
+    priority: ticket.priority,
+    category: ticket.category,
+    assignedAgentId: ticket.assigned_agent_id,
+    createdAt: ticket.created_at,
+    updatedAt: ticket.updated_at
+  })));
 });
 
 app.patch("/api/tickets/:id", authRequired, (req, res) => {

@@ -11,6 +11,10 @@ function App() {
   const [sessionId, setSessionId] = useState("");
   const [loading, setLoading] = useState(false);
   const [tickets, setTickets] = useState([]);
+  const [faqs, setFaqs] = useState([]);
+  const [adminSection, setAdminSection] = useState("tickets");
+  const [adminNotice, setAdminNotice] = useState("");
+  const [savingFaq, setSavingFaq] = useState("");
   const [token, setToken] = useState("");
   const [login, setLogin] = useState({ email: "", password: "" });
   const [authError, setAuthError] = useState("");
@@ -21,14 +25,26 @@ function App() {
   }, [messages, loading]);
 
   useEffect(() => {
-    if (view === "admin") {
-      if (!token) return;
-      fetch("/api/tickets", { headers: { Authorization: `Bearer ${token}` } })
-        .then((response) => response.json())
-        .then(setTickets)
-        .catch(() => setTickets([]));
-    }
-  }, [view, token]);
+    if (view !== "admin" || !token) return;
+    let active = true;
+    const resource = adminSection === "tickets" ? "tickets" : "faqs";
+    fetch(`/api/${resource}`, { headers: { Authorization: `Bearer ${token}` } })
+      .then(async (response) => {
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || `Unable to load ${resource}.`);
+        return data;
+      })
+      .then((data) => {
+        if (!active) return;
+        if (resource === "tickets") setTickets(data);
+        else setFaqs(data);
+        setAdminNotice("");
+      })
+      .catch((error) => {
+        if (active) setAdminNotice(error.message);
+      });
+    return () => { active = false; };
+  }, [view, token, adminSection]);
 
   async function adminLogin(event) {
     event.preventDefault();
@@ -88,11 +104,41 @@ function App() {
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
       body: JSON.stringify({ status })
     });
-    if (response.ok) {
-      setTickets((current) =>
-        current.map((ticket) => ticket.id === ticketId ? { ...ticket, status } : ticket)
-      );
+    const data = await response.json();
+    if (!response.ok) {
+      setAdminNotice(data.error || "Unable to update ticket.");
+      return;
     }
+    setTickets((current) =>
+      current.map((ticket) => ticket.id === ticketId ? { ...ticket, status } : ticket)
+    );
+    setAdminNotice(`Ticket ${ticketId} updated.`);
+  }
+
+  async function saveFaq(faq) {
+    setSavingFaq(faq.id);
+    setAdminNotice("");
+    try {
+      const response = await fetch(`/api/faqs/${encodeURIComponent(faq.id)}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+        body: JSON.stringify(faq)
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Unable to save FAQ.");
+      setFaqs((current) => current.map((item) => item.id === faq.id ? { ...item, ...data } : item));
+      setAdminNotice("Knowledge-base article saved.");
+    } catch (error) {
+      setAdminNotice(error.message);
+    } finally {
+      setSavingFaq("");
+    }
+  }
+
+  function updateFaq(faqId, field, value) {
+    setFaqs((current) =>
+      current.map((faq) => faq.id === faqId ? { ...faq, [field]: value } : faq)
+    );
   }
 
   return (
@@ -175,13 +221,18 @@ function App() {
           <div className="admin-heading">
             <div>
               <p className="eyebrow">Support operations</p>
-              <h1>Escalation tickets</h1>
+              <h1>{adminSection === "tickets" ? "Escalation tickets" : "Knowledge base"}</h1>
             </div>
-            <button onClick={() => fetch("/api/tickets", { headers: { Authorization: `Bearer ${token}` } }).then((r) => r.json()).then(setTickets)}>Refresh</button>
+            <button className="secondary" onClick={() => { setToken(""); setTickets([]); setFaqs([]); }}>Sign out</button>
           </div>
-          {tickets.length === 0 ? (
+          <div className="admin-tabs" role="tablist" aria-label="Admin sections">
+            <button className={adminSection === "tickets" ? "active" : ""} onClick={() => setAdminSection("tickets")}>Tickets</button>
+            <button className={adminSection === "faqs" ? "active" : ""} onClick={() => setAdminSection("faqs")}>Knowledge base</button>
+          </div>
+          {adminNotice && <p className="admin-notice" role="status">{adminNotice}</p>}
+          {adminSection === "tickets" && tickets.length === 0 ? (
             <div className="empty-state">No escalation tickets yet.</div>
-          ) : (
+          ) : adminSection === "tickets" ? (
             <div className="ticket-list">
               {tickets.map((ticket) => (
                 <article className="ticket" key={ticket.id}>
@@ -198,6 +249,41 @@ function App() {
                     onClick={() => updateTicket(ticket.id, ticket.status === "resolved" ? "pending" : "resolved")}
                   >
                     {ticket.status === "resolved" ? "Reopen" : "Resolve"}
+                  </button>
+                </article>
+              ))}
+            </div>
+          ) : faqs.length === 0 ? (
+            <div className="empty-state">No knowledge-base articles found.</div>
+          ) : (
+            <div className="faq-list">
+              {faqs.map((faq) => (
+                <article className="faq-editor" key={faq.id}>
+                  <div className="faq-editor-heading">
+                    <strong>{faq.id}</strong>
+                    <label className="faq-active">
+                      <input
+                        type="checkbox"
+                        checked={Boolean(faq.active)}
+                        onChange={(event) => updateFaq(faq.id, "active", event.target.checked)}
+                      />
+                      Active
+                    </label>
+                  </div>
+                  <label>
+                    Question
+                    <input value={faq.question} onChange={(event) => updateFaq(faq.id, "question", event.target.value)} />
+                  </label>
+                  <label>
+                    Approved answer
+                    <textarea rows="3" value={faq.answer} onChange={(event) => updateFaq(faq.id, "answer", event.target.value)} />
+                  </label>
+                  <label>
+                    Keywords (comma-separated)
+                    <input value={faq.keywords} onChange={(event) => updateFaq(faq.id, "keywords", event.target.value)} />
+                  </label>
+                  <button disabled={savingFaq === faq.id} onClick={() => saveFaq(faq)}>
+                    {savingFaq === faq.id ? "Saving..." : "Save article"}
                   </button>
                 </article>
               ))}

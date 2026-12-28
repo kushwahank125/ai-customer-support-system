@@ -6,6 +6,7 @@
 - Added Cloudflare D1 for persistent FAQ, conversation, message, and ticket data.
 - Added admin login using Worker secrets and signed expiring tokens.
 - Added a per-IP chat request limit.
+- Added an authenticated admin knowledge-base editor for FAQ answers, keywords, and activation.
 - Removed demo conversation and ticket history from the public repository.
 - Added API and Worker tests.
 

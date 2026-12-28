@@ -22,7 +22,8 @@ The repository includes both a local Express prototype and a public Cloudflare W
 ### Knowledge Base
 
 - FR-9: Support articles contain a title, category, question, answer, keywords, and active status.
-- FR-10: Administrators can add, edit, disable, and search support articles.
+- FR-10: Administrators can edit, disable, and view support articles in the authenticated knowledge-base editor.
+- FR-10a: Article creation, categories, revisions, and audit history remain future work.
 - FR-11: The system records which article or source informed each response.
 - FR-12: Knowledge-base changes should not expose private or authentication data.
 
@@ -57,12 +58,12 @@ The repository includes both a local Express prototype and a public Cloudflare W
 
 | Area | Current implementation | Required production change |
 |---|---|---|
-| Frontend | React and Vite chat/admin interface | Authentication, loading states, accessibility |
+| Frontend | React and Vite chat, authenticated ticket admin, FAQ editor | Agent workflows, expanded accessibility review |
 | API | Express for local use; Worker REST endpoints when deployed | Full agent role management and additional abuse monitoring |
-| FAQ matching | Whole-word keyword score | Ranked search or vector search |
-| AI | Optional Gemini/OpenAI integration | Prompt controls, provider fallback, usage limits |
-| Conversations | Local JSON files | PostgreSQL or MongoDB |
-| Tickets | Local JSON files | PostgreSQL or MongoDB |
+| FAQ matching | Whole-word keyword score and editable active FAQs | Ranked search or vector search |
+| AI | FAQ answers by default; optional Gemini/OpenAI integration | Provider key, prompt controls, usage limits |
+| Conversations | Local SQLite or hosted Cloudflare D1 | Retention and deletion process |
+| Tickets | Local SQLite or hosted Cloudflare D1 | Agent assignment, notifications, and audit history |
 | Hosting | Public Cloudflare Workers deployment | Production support processes, monitoring, privacy policy |
 | Data protection | Secret-stored admin credentials, HTTPS, request limits | Consent, data retention and deletion process, monitoring |
 

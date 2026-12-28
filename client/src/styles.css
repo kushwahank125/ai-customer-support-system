@@ -221,6 +221,35 @@ button { cursor: pointer; }
 .admin-heading h1 { margin: 4px 0 0; font-size: 24px; }
 .eyebrow { margin: 0; color: #667085; text-transform: uppercase; letter-spacing: .08em; font-size: 12px; }
 .admin-heading button { height: 38px; }
+.admin-heading button.secondary {
+  color: #344054;
+  background: #edf0f5;
+}
+.admin-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #e8ecf2;
+}
+.admin-tabs button {
+  padding: 10px 14px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: #667085;
+  background: transparent;
+}
+.admin-tabs button.active {
+  color: #2f6fe4;
+  border-color: #2f7aff;
+  font-weight: 700;
+}
+.admin-notice {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: #245c3e;
+  background: #e9f8ef;
+}
 .empty-state {
   padding: 60px 20px;
   color: #667085;
@@ -260,6 +289,52 @@ button { cursor: pointer; }
   font-weight: 700;
 }
 .ticket button.secondary { color: #344054; background: #edf0f5; }
+.faq-list { display: grid; gap: 14px; }
+.faq-editor {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid #e5e9f1;
+  border-radius: 12px;
+}
+.faq-editor-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #344054;
+}
+.faq-editor label {
+  display: grid;
+  gap: 6px;
+  color: #667085;
+  font-size: 13px;
+  font-weight: 600;
+}
+.faq-editor input:not([type="checkbox"]), .faq-editor textarea {
+  width: 100%;
+  border: 1px solid #dfe4ec;
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: #172033;
+  font: inherit;
+}
+.faq-editor textarea { resize: vertical; }
+.faq-active {
+  display: flex !important;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 7px !important;
+}
+.faq-editor button {
+  justify-self: end;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: white;
+  background: #2f7aff;
+  font-weight: 700;
+}
+.faq-editor button:disabled { cursor: wait; opacity: .6; }
 
 @media (max-width: 640px) {
   .nav { padding: 0 16px; }
