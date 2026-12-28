@@ -41,3 +41,8 @@ curl http://localhost:5000/api/tickets
 - FAQ matching counts overlapping words and chooses the highest-scoring FAQ.
 - A provider API is used only when a provider key is configured; otherwise the FAQ answer is returned directly.
 - An unresolved question or a request for a human creates a pending support ticket.
+
+## Project Documentation
+
+- [Requirements specification](./REQUIREMENTS.md)
+- [Production implementation roadmap](./IMPLEMENTATION_ROADMAP.md)
